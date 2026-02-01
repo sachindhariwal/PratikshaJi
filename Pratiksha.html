@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pratiksha Ji❤️</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #fce4ec; /* Light pink background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-group {
+            position: relative;
+            height: 60px; /* Space for buttons */
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #e91e63;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.3);
+            z-index: 10;
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #c2185b;
+        }
+
+        #noBtn {
+            background-color: #f0f0f0;
+            color: #333;
+            position: relative; /* Starts relative, becomes absolute when moving */
+        }
+
+        /* Success Message Styling */
+        #success-message {
+            display: none; /* Hidden by default */
+        }
+
+        .celebration-text {
+            font-size: 2em;
+            color: #e91e63;
+            font-weight: bold;
+            animation: pop 0.5s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div id="question-section">
+            <div class="gif-container">
+                <img src="https://media1.tenor.com/m/wOfDEs7uISEAAAAd/bear-sorry.gif" alt="Bear Sorry">
+            </div>
+            <h1>Pratiksha Ji, Sorry?</h1>
+            <div class="btn-group">
+                <button id="yesBtn">Yes</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <div id="success-message">
+            <div class="gif-container">
+                <img src="https://media.tenor.com/gUiu1zyxfzYAAAAi/bear-kiss-bear-kisses.gif" alt="Celebration Kiss">
+            </div>
+            <div class="celebration-text">YAYYY! Thank you! ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionSection = document.getElementById('question-section');
+        const successMessage = document.getElementById('success-message');
+
+        // Logic to make the "No" button run away
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', moveButton); // For mobile touch
+
+        function moveButton() {
+            // Get the container dimensions (so it stays roughly on screen or goes wild)
+            // We'll let it go wild on the full screen to be funny
+            const maxWidth = window.innerWidth - noBtn.clientWidth;
+            const maxHeight = window.innerHeight - noBtn.clientHeight;
+
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            noBtn.style.position = 'fixed'; // Change to fixed to move anywhere on screen
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Logic for the "Yes" button
+        yesBtn.addEventListener('click', () => {
+            questionSection.style.display = 'none';
+            successMessage.style.display = 'block';
+            
+            // Optional: Launch simple confetti
+            launchConfetti();
+        });
+
+        // Simple confetti effect
+        function launchConfetti() {
+            // This is just a placeholder for logic if you wanted advanced effects,
+            // but the CSS animation handles the "pop" text!
+        }
+    </script>
+</body>
+</html>
